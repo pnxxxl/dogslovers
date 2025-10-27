@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея Собак</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-paw"></i> Галерея Собак</h1>
+                <p>Найди своего нового лучшего друга!</p>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="control-group">
+                <button class="btn btn-primary" onclick="getRandomDog()">
+                    <i class="fas fa-dog"></i> Случайная собака
+                </button>
+                <button class="btn btn-secondary" onclick="getMultipleDogs(3)">
+                    <i class="fas fa-images"></i> 3 Случайные собаки
+                </button>
+                <button class="btn btn-success" onclick="getFavoriteDogs()">
+                    <i class="fas fa-heart"></i> Мои любимые
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Single Dog Section -->
+            <section id="singleDogSection" class="section" style="display: none;">
+                <h2><i class="fas fa-star"></i> Случайная собака</h2>
+                <div class="dog-card single-dog">
+                    <img id="singleDogImage" class="dog-image clickable-image">
+                    <div class="dog-actions">
+                        <button class="btn btn-success" onclick="addCurrentToFavorites()">
+                            <i class="fas fa-heart"></i> В любимые
+                        </button>
+                        <button class="btn btn-primary" onclick="getRandomDog()">
+                            <i class="fas fa-sync"></i> Другая собака
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Multiple Dogs Section -->
+            <section id="multipleDogsSection" class="section" style="display: none;">
+                <h2><i class="fas fa-images"></i> Случайные собаки</h2>
+                <div id="multipleDogsGrid" class="dogs-grid">
+                    <!-- Multiple dogs will be loaded here -->
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-primary" onclick="getMultipleDogs(3)">
+                        <i class="fas fa-sync"></i> Еще собаки
+                    </button>
+                </div>
+            </section>
+
+            <!-- Favorite Dogs Section -->
+            <section id="favoriteDogsSection" class="section" style="display: none;">
+                <h2><i class="fas fa-heart"></i> Мои любимые собаки</h2>
+                <div id="favoriteDogsGrid" class="dogs-grid">
+                    <!-- Favorite dogs will be loaded here -->
+                </div>
+                <div class="empty-state" id="emptyFavorites" style="display: none;">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Пока нет любимых собак</h3>
+                    <p>Добавьте собак в избранное, нажимая на сердечко!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Ищем самых милых собак...</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Сделано с <i class="fas fa-heart"></i> для любителей собак</p>
+            <p>API: Random Dog & Dunya • 2025</p>
+        </footer>
+
+        <!-- Modal для просмотра собаки -->
+        <div id="dogModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="modal-body">
+                    <img id="modalDogImage" class="modal-dog-image">
+                    <div class="modal-actions">
+                        <button class="btn btn-danger" onclick="removeCurrentModalDog()">
+                            <i class="fas fa-trash"></i> Удалить из любимых
+                        </button>
+                        <button class="btn btn-secondary" onclick="closeModal()">
+                            <i class="fas fa-times"></i> Закрыть
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
